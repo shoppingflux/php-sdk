@@ -22,7 +22,7 @@ RUN rm -R /usr/src && rm -R /usr/local/src
 # Installer updates require a reviewed checksum update.
 RUN curl -fsSL --proto '=https' --proto-redir '=https' https://getcomposer.org/installer -o /tmp/composer-setup.php && \
     printf '%s  %s\n' \
-        'ed8415d7ec60549b56cb03eedbc38729c71b025e86671dea4479e769c27dab7c749916e63f5df22e91af3e7ac74303c4844a1d5843e54bda4843f5c0072b5f08' \
+        'b95b03227ae0aa291af8aa2799382fe2924e326099dabc60eb9df6d9d8c5a68c9f706df49c15e378281011b677fc10e2c6a9dd371cedf5d8f3aaf0ba250eac57' \
         '/tmp/composer-setup.php' \
         | sha512sum --check --strict - && \
     php /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer && \
