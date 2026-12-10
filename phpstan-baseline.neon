@@ -889,7 +889,7 @@ parameters:
 			path: src/Http/Middleware/ServerErrorHandler.php
 
 		-
-			message: '#^Binary operation "\." between non\-falsy\-string and array\<mixed, mixed\>\|string results in an error\.$#'
+			message: '#^Binary operation "\." between non\-falsy\-string and array\<mixed(, mixed)?\>\|string results in an error\.$#'
 			identifier: binaryOp.invalid
 			count: 1
 			path: src/Http/UriTemplate.php
@@ -931,7 +931,7 @@ parameters:
 			path: src/Http/UriTemplate.php
 
 		-
-			message: '#^Parameter \#2 \$array of function implode expects array\<string\>, array\<array\<mixed, mixed\>\|string\> given\.$#'
+			message: '#^Parameter \#2 \$array of function implode expects array\<string\>, array\<array\<mixed(, mixed)?\>\|string\> given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Http/UriTemplate.php
