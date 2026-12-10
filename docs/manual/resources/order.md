@@ -294,23 +294,41 @@ The ship operation accepts 7 parameters :
 2. [optional] `$carrier` : The carrier name used for the shipment (eq: 'ups') 
 3. [optional] `$trackingNumber` : Tracking number (eq: '01234598abcdef') 
 4. [optional] `$trackingLink` : Tracking link (eq: 'http://tracking.url/') 
-5. [optional] `$items` : Array of order item id and quantity to be shipped (eq: [['id' => 1234, 'quantity' => 1]])
+5. [optional] `$items` : Items and quantities included in this shipment (eq: [['id' => 1234, 'quantity' => 1]]).
+   **Only use it for a partial shipment.** Leave it out (or pass `[]`) to ship the whole order.
 6. [optional] `$returnInfo` : Shipping return data, an object contains `carrier` and `trackingNumber` properties
    (eq: {'carrier' => 'dhl', 'trackingNumber' => '01239abcxyz'})
 7. [optional] `$warehouseId` : The warehouse ID. If null or not defined, 
 the default warehouse will be selected if it exists (eq: 4567)
 
+#### Full vs partial shipment
+
+- **Full shipment**: do not send `$items`. Do not list every order item with its full quantity.
+  The whole order is shipped, and sending the operation again later (for example to correct
+  the tracking number) updates that shipment.
+- **Partial shipment**: send only the items and quantities contained in this parcel. Each further
+  parcel is a new `ship` call with its own items. Item ids must exist on the order, quantities
+  cannot exceed the quantities ordered, and an item cannot appear twice.
+
+Listing every item with its full quantity on an order that already has a shipment is treated as
+an additional partial shipment, not as an update of the existing one. The channel will likely
+reject it, since those items were already shipped.
+
 Example :
 
 ```php
 use ShoppingFeed\Sdk\Api\Order\Identifier\Id;
+use ShoppingFeed\Sdk\Api\Order\ShipReturnInfo;
 
-$operation = new \ShoppingFeed\Sdk\Api\Order\OrderOperation();
+$operation = new \ShoppingFeed\Sdk\Api\Order\Operation();
 $operation
+    // Full shipment: no items
     ->ship(new Id(1234))
-    ->ship(new Id(5678), 'ups', '123456789abcdefg', 'http://tracking.url/');
-    ->ship(new Id(9012), 'ups', '123456789abcdefg', 'http://tracking.url/', [['id' => 1234, 'quantity' => 1]]);
-    ->ship(new Id(3456), 'ups', '123456789abcdefg', 'http://tracking.url/', [], new OrderOperationReturnInfo('carrier' => 'dhl', 'trackingNumber' => '01234598abcdef'), 4567);
+    ->ship(new Id(5678), 'ups', '123456789abcdefg', 'http://tracking.url/')
+    // Partial shipment: only the items contained in this parcel
+    ->ship(new Id(9012), 'ups', '123456789abcdefg', 'http://tracking.url/', [['id' => 1234, 'quantity' => 1]])
+    // Full shipment with return info and warehouse
+    ->ship(new Id(3456), 'ups', '123456789abcdefg', 'http://tracking.url/', [], new ShipReturnInfo('dhl', '01234598abcdef'), '4567');
 
 $orderApi->execute($operation);
 ```

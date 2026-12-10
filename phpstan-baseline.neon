@@ -25,12 +25,6 @@ parameters:
 			path: src/Api/Catalog/InventoryUpdate.php
 
 		-
-			message: '#^Method ShoppingFeed\\Sdk\\Api\\Catalog\\InventoryUpdate\:\:__construct\(\) has parameter \$operations with no value type specified in iterable type array\|Traversable\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Api/Catalog/InventoryUpdate.php
-
-		-
 			message: '#^Method ShoppingFeed\\Sdk\\Api\\Catalog\\InventoryUpdate\:\:createBatchProcessorCallback\(\) has parameter \$requests with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -68,12 +62,6 @@ parameters:
 
 		-
 			message: '#^Method ShoppingFeed\\Sdk\\Api\\Catalog\\PricingUpdate\:\:__construct\(\) has parameter \$operations with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Api/Catalog/PricingUpdate.php
-
-		-
-			message: '#^Method ShoppingFeed\\Sdk\\Api\\Catalog\\PricingUpdate\:\:__construct\(\) has parameter \$operations with no value type specified in iterable type array\|Traversable\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Api/Catalog/PricingUpdate.php
@@ -901,7 +889,7 @@ parameters:
 			path: src/Http/Middleware/ServerErrorHandler.php
 
 		-
-			message: '#^Binary operation "\." between non\-falsy\-string and array\<mixed\>\|string results in an error\.$#'
+			message: '#^Binary operation "\." between non\-falsy\-string and array\<mixed(, mixed)?\>\|string results in an error\.$#'
 			identifier: binaryOp.invalid
 			count: 1
 			path: src/Http/UriTemplate.php
@@ -943,7 +931,7 @@ parameters:
 			path: src/Http/UriTemplate.php
 
 		-
-			message: '#^Parameter \#2 \$array of function implode expects array\<string\>, array\<array\<mixed\>\|string\> given\.$#'
+			message: '#^Parameter \#2 \$array of function implode expects array\<string\>, array\<array\<mixed(, mixed)?\>\|string\> given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Http/UriTemplate.php
